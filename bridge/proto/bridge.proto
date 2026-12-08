@@ -1,0 +1,26 @@
+syntax = "proto3";
+package matryoshka.bridge.v2;
+option go_package = "github.com/sega757/aaa-matryoshka/bridge/proto;bridgepb";
+
+service HostBridgeService {
+  rpc StreamExecution(stream ExecutionRequest) returns (stream ExecutionResponse);
+}
+
+message ExecutionRequest {
+  string command_id = 1;
+  // Asymmetric Ed25519 4-segment capability token: v2.<kid>.<b64url_payload>.<b64url_sig>
+  string capability_token = 2;
+  // RFC 8785 JCS canonical JSON bytes of {"tool_name": ..., "args": ...}
+  // Environment map intentionally removed: SafeEnv whitelist is enforced strictly by the daemon.
+  bytes action_json = 3;
+}
+
+message ExecutionResponse {
+  string command_id = 1;
+  bytes stdout_chunk = 2;
+  bytes stderr_chunk = 3;
+  int32 exit_code = 4;
+  bool is_completed = 5;
+  string reject_reason = 6;
+  bool truncated = 7;
+}

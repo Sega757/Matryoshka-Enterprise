@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aaa-matryoshka.dev/schemas/decision_packet.v2.json",
+  "title": "DecisionPacket",
+  "description": "Structure and routing contract for Control Plane -> Execution Plane dispatch. Interpreter isolation is enforced at Layer 0 OS/Container boundary, NOT via regex flag-blocking.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packet_id",
+    "run_id",
+    "node_id",
+    "tool_name",
+    "args",
+    "action_hash",
+    "capability_token"
+  ],
+  "properties": {
+    "packet_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "node_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "tool_name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+    },
+    "args": {
+      "type": "object"
+    },
+    "action_hash": {
+      "type": "string",
+      "description": "SHA-256 hex digest (64 chars) of RFC 8785 JCS({tool_name, args}).",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "capability_token": {
+      "type": "string",
+      "description": "4-segment Ed25519 Capability Token v2: v2.<kid>.<b64url_payload>.<b64url_sig>.",
+      "pattern": "^v2\\.[A-Za-z0-9][A-Za-z0-9_-]{0,63}\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"
+    }
+  }
+}

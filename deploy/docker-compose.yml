@@ -1,0 +1,68 @@
+services:
+  # Optional multi-node FinOps backend (ADR-0000: NOT NEEDED for single-node; enabled via --profile multi-node)
+  redis:
+    image: redis:7-alpine
+    profiles: ["multi-node"]
+    networks: [internal_net]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Layer 0 Execution Plane: isolated internal network, read-only rootfs, noexec tmpfs, public keyring ONLY
+  bridge:
+    build: ../bridge
+    networks: [internal_net]
+    environment:
+      BRIDGE_PUBLIC_KEYRING_JSON: ${BRIDGE_PUBLIC_KEYRING_JSON:?set JSON map of kid->hex Ed25519 public keys}
+      HOST_BRIDGE_AUD: ${HOST_BRIDGE_AUD:-bridge-node-01}
+      ALLOWED_DIRS: /workspace
+      ALLOWED_COMMANDS: pytest,python3,cat,echo,ls,git
+      EXEC_TIMEOUT_MS: "30000"
+      MAX_OUTPUT_BYTES: "1048576"
+      MAX_CONCURRENT_EXECS: "4"
+      HOST_BRIDGE_TLS: ${HOST_BRIDGE_TLS:-true}
+    volumes:
+      - ../workspace:/workspace
+      - ../certs:/certs:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    user: "65534:65534"
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: 0.5
+
+  # Control Plane: holds private Ed25519 signing key; communicates with bridge over internal_net only
+  control-plane:
+    build: ..
+    depends_on:
+      bridge:
+        condition: service_started
+    networks: [internal_net]
+    env_file: ../.env
+    environment:
+      MATRYOSHKA_DATA_DIR: /app/data
+      HOST_BRIDGE_ADDR: bridge:50051
+      FINOPS_BACKEND: ${FINOPS_BACKEND:-sqlite}
+      FINOPS_FAIL_CLOSED: "true"
+    volumes:
+      - ../data:/app/data
+      - ../certs:/certs:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  internal_net:
+    driver: bridge
+    internal: true

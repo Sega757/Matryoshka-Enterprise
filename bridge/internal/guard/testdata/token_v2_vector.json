@@ -1,0 +1,27 @@
+{
+  "schema": "matryoshka-token-v2-vector/1.0",
+  "algo": "Ed25519",
+  "token_format": "v2.<kid>.<b64url_payload>.<b64url_sig>",
+  "signing_input": "ASCII('v2.' + kid + '.' + b64url_payload)",
+  "hash_note": "action_hash/evidence = SHA-256 (64 hex); VaultChain = SHA-512 (128 hex)",
+  "keyring": {
+    "bridge-key-01": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+    "bridge-key-02": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664"
+  },
+  "kid": "bridge-key-01",
+  "token": "v2.bridge-key-01.eyJhY3Rpb25faGFzaCI6IjVhNTcxNWY0ZDZhZTlkMjRhNDU4OTViZTZjZjU2MTRiOTk1ZjNiZThhYTMxM2Y2YTUxMzVmMzRmM2Q0ZWNhMGQiLCJhdWQiOiJicmlkZ2Utbm9kZS0wMSIsImV4cCI6MTc2NTAwMDA0NSwiaWF0IjoxNzY1MDAwMDAwLCJqdGkiOiIwMTkyZjNhNC01YjZjLTRkN2UtOGY5MC1hMWIyYzNkNGU1ZjYiLCJraWQiOiJicmlkZ2Uta2V5LTAxIiwibm9kZV9pZCI6Im4zIiwicnVuX2lkIjoicnVuLTAwMSJ9.7eFfDYhwTn3t16bGlbw6iPodXScohFsvuZk8wQu9NAmZzYfeb3YYLorWpZ8pw7uOs99BOCU7_0g8Iz7ZVd5iAw",
+  "action_json": "{\"args\":{\"args\":[\"-q\",\"tests/\"],\"command\":\"pytest\",\"cwd\":\"/workspace\"},\"tool_name\":\"shell.exec\"}",
+  "expected_action_hash": "5a5715f4d6ae9d24a45895be6cf5614b995f3be8aa313f6a5135f34f3d4eca0d",
+  "expected_claims": {
+    "jti": "0192f3a4-5b6c-4d7e-8f90-a1b2c3d4e5f6",
+    "iat": 1765000000,
+    "exp": 1765000045,
+    "aud": "bridge-node-01",
+    "kid": "bridge-key-01",
+    "run_id": "run-001",
+    "node_id": "n3",
+    "action_hash": "5a5715f4d6ae9d24a45895be6cf5614b995f3be8aa313f6a5135f34f3d4eca0d"
+  },
+  "verify_now": 1765000010,
+  "expected_aud": "bridge-node-01"
+}

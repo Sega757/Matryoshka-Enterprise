@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aaa-matryoshka-enterprise"
+version = "2.2.0"
+description = "AAA+ Matryoshka Enterprise Platform — deterministic multi-agent control plane with Ed25519 capability tokens and isolated Go Layer 0 execution."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Sergey Bogdanov (Sega757)" }]
+dependencies = [
+    "cryptography>=42.0.0",
+    "jsonschema>=4.21.0",
+    "pydantic>=2.6.0",
+]
+
+[project.optional-dependencies]
+grpc = ["grpcio>=1.62.0", "grpcio-tools>=1.62.0"]
+redis = ["redis>=5.0.0"]
+dev = ["pytest>=8.0.0", "pytest-cov>=5.0.0", "ruff>=0.4.0"]
+
+[project.scripts]
+matryoshka = "matryoshka.application.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
