@@ -7,7 +7,7 @@
 [![JSON Schema 2020-12](https://img.shields.io/badge/JSON%20Schema-Draft%202020--12-000000)](schemas/)
 [![RFC 8785 JCS](https://img.shields.io/badge/canonicalization-RFC%208785%20JCS-4B32C3)](src/matryoshka/domain/jcs.py)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-2E7D32)](LICENSE)
-
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25241518-024DAD?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25241518)
 ---
 
 ## Executive Overview
