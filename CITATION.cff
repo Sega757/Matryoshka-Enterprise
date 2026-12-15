@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Matryoshka Enterprise: Deterministic Multi-Agent Orchestration Core with Ed25519 Capability Guard"
+message: "If you use this software or architecture in your work, please cite it as below."
+type: software
+authors:
+  - given-names: "Sergey"
+    family-names: "Bogdanov"
+    orcid: "https://orcid.org/0009-0002-6923-2160"
+repository-code: "https://github.com/sega757/matryoshka-enterprise"
+license: MIT # Проверь точную лицензию в файле LICENSE
+version: "1.0.0" # Подставь актуальный тег релиза
+date-released: "2026-12-15"
+abstract: >-
+  Matryoshka Enterprise is a polyglot multi-agent orchestration framework
+  separating deterministic Python planning, DAG execution, SQLite state
+  persistence, and FinOps accounting from an isolated Go execution guard.
+  Cross-boundary actions are enforced via RFC 8785 (JCS) canonicalization,
+  Ed25519 capability tokens with shared cross-language test vectors,
+  replay protection, and Linux sandbox isolation.
+keywords:
+  - multi-agent systems
+  - ai agent security
+  - capability-based security
+  - ed25519
+  - deterministic orchestration
+  - sandbox isolation
