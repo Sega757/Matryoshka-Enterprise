@@ -7,7 +7,7 @@ authors:
     family-names: "Bogdanov"
     orcid: "https://orcid.org/0009-0002-6923-2160"
 repository-code: "https://github.com/sega757/matryoshka-enterprise"
-license: MIT # Проверь точную лицензию в файле LICENSE
+license: Apache-2.0
 version: "1.0.0" # Подставь актуальный тег релиза
 date-released: "2026-12-15"
 abstract: >-
